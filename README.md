@@ -8,158 +8,236 @@
 
 - National School of Higher Studies (ENES)
 
+# Brain Wave Synchronization Using the Kuramoto Order Parameter
+
 ## Description
 
-This project aims to use the Kuramoto model to simulate the behavior of different brainwave frequencies and analyze their levels of phase synchronization under different mental and cognitive states.
+This project explores phase synchronization in brain activity using the Kuramoto model and real electroencephalography (EEG) data recorded during meditation.
 
-The main objective is to investigate how natural frequencies and coupling strength influence synchronization between oscillators.
+The project consists of two parts:
 
-## Kuramoto Model (phase synchronization):
+1. **Mathematical simulation:** Implementation of the Kuramoto model using the fourth-order Runge-Kutta method (RK4) to illustrate collective synchronization.
+2. **Experimental EEG analysis:** Application of the Kuramoto order parameter to real EEG recordings from the L-FAME dataset to investigate Alpha-band phase synchronization during meditation.
 
-The Kuramoto model is a mathematical model, expressed as a system of coupled ordinary differential equations (ODEs), that describes how a group of oscillators (like brain waves) synchronize over time. Each oscillator has its own natural frequency, and the coupling between them pulls their phases together.
+The main objective is to analyze how collective phase synchronization evolves over time during a meditation session.
 
-Since the system has no simple closed-form solution, it will be solved numerically using the fourth-order Runge-Kutta method (RK4).
+## Kuramoto Model
+
+The Kuramoto model describes the collective behavior of interacting oscillators, each with its own natural frequency.
 
 **Governing equation**
 
 $$
-\frac{d\theta_i}{dt} = \omega_i + \frac{K}{N}\sum_{j=1}^{N}\sin(\theta_j - \theta_i), \quad i = 1,\dots,N
+\frac{d\theta_i}{dt}=\omega_i+\frac{K}{N}\sum_{j=1}^{N}\sin(\theta_j-\theta_i)
 $$
 
-- $\theta_i(t)$: phase of oscillator $i$ (radians)
-- $\omega_i$: natural frequency of oscillator $i$, usually drawn from a distribution $g(\omega)$ (e.g., Gaussian)
-- $K$: coupling strength between oscillators
-- $N$: number of oscillators
-- $\sin(\theta_j - \theta_i)$: pulls oscillator  $i$  toward the phase of oscillator  $j$
+Where:
 
-**Order parameter (measure of synchrony)**
+- $\theta_i(t)$: Phase of oscillator $i$.
+- $\omega_i$: Natural angular frequency of oscillator $i$.
+- $K$: Coupling strength between oscillators.
+- $N$: Number of oscillators.
 
-$$
-r(t)\,e^{i\psi(t)} = \frac{1}{N}\sum_{j=1}^{N} e^{i\theta_j(t)}
-$$
+The model can be numerically integrated using the fourth-order Runge-Kutta method (RK4).
 
-- $r \in [0,1]$:  $r \approx 0$ means incoherent (desynchronized),  $r \approx 1$ means fully synchronized
-- $\psi$: average phase of the population
+### Kuramoto Order Parameter
 
-**Mean-field form** 
+Collective synchronization is quantified using:
 
 $$
-\frac{d\theta_i}{dt} = \omega_i + K\,r\,\sin(\psi - \theta_i)
+r(t)e^{i\psi(t)}=\frac{1}{N}\sum_{j=1}^{N}e^{i\theta_j(t)}
 $$
 
-**Critical coupling** (for a symmetric, unimodal $g(\omega)$ ): synchronization emerges when
+Where:
 
-$$
-K > K_c = \frac{2}{\pi\, g(0)}
-$$
+- $r(t)\in[0,1]$: Degree of collective phase alignment.
+- $\psi(t)$: Mean phase of the oscillator population.
 
-## Kuramoto Model Simulation Results
+Values near 0 indicate highly dispersed phases, while values near 1 indicate strong phase alignment.
 
-To illustrate the synchronization mechanism of the Kuramoto model, an initial numerical simulation was performed to analyze the evolution of the oscillators and the order parameter over time.
+Unlike the differential equations, the order parameter can also be calculated directly from experimentally measured phases.
 
-<img src="resultados/animaciones/kuramoto.gif" alt="gif_kuramoto" width="600">
+## Mathematical Simulation
 
-| State | Order parameter |
+An initial simulation was implemented using RK4 to illustrate the synchronization mechanism of the Kuramoto model.
+
+<img src="resultados/animaciones/kuramoto.gif" alt="Kuramoto simulation" width="600">
+
+| Measurement | Order Parameter |
 |---|---:|
-| Initial state | 0.560 |
-| Final state | 0.954 |
+| Initial synchronization | 0.560 |
+| Final synchronization | 0.954 |
 
-Initially, the oscillators exhibited partial phase synchronization. As the system evolved, the coupling between oscillators increased their phase coherence, resulting in a final order parameter of 0.954, which is close to complete phase synchronization.
+The simulation shows how interactions between oscillators can produce collective synchronization.
 
-The order parameter increased by approximately 70.36% relative to its initial value.
+The order parameter increased from 0.560 to 0.954, approaching complete phase alignment.
 
-These results illustrate how interactions between oscillators can produce collective synchronization and provide a mathematical foundation for the subsequent analysis of brain wave synchronization
+This simulation provides a mathematical introduction to synchronization. Its parameters and results are independent of the experimental EEG analysis.
 
 ---
+
 ## Brain Waves and EEG
 
-For this project, understanding brain waves and their frequency bands is essential for defining the natural frequencies of the oscillators in the Kuramoto model.
+Electroencephalography (EEG) records electrical potential differences at the scalp, reflecting the combined activity of neuronal populations.
 
-Electroencephalography (EEG) records differences in electrical potential on the scalp, which reflect the combined activity of large populations of neurons. EEG signals are commonly divided into frequency bands, whose boundaries are approximate and may vary across studies.
+EEG signals are commonly analyzed through frequency bands:
 
-| Band  | Approximate Frequency | Common Associations |
-|---|---|---|
-| Delta | 0.5–4 Hz | Deep sleep |
-| Theta | 4–8 Hz | Drowsiness, memory, and certain meditative practices |
-| Alpha | 8–13 Hz | Relaxed wakefulness |
-| Beta | 13–30 Hz | Cognitive and motor activity |
-| Gamma | 30–80 Hz | Sensory and cognitive processing |
+| Band | Approximate Frequency |
+|---|---|
+| Delta | 0.5–4 Hz |
+| Theta | 4–8 Hz |
+| Alpha | 8–13 Hz |
+| Beta | 13–30 Hz |
+| Gamma | 30–80 Hz |
 
-These frequency bands serve as a reference for defining the different scenarios simulated in this project.
+The experimental analysis focuses on the **Alpha band (8–13 Hz)**, which has been associated with relaxed wakefulness and changes in neural oscillatory activity during some meditation practices.
 
-Here is a graph made with Python of what brain waves would hypothetically look like.
+<img src="resultados/graficas/bandas_eeg_sinteticas.png" alt="Illustration of EEG frequency bands" width="500">
 
-<img src="resultados/graficas/bandas_eeg_sinteticas.png" alt="ondas_cerebrales" width="500">
+*Illustrative synthetic EEG signals. These are not recordings from L-FAME.*
 
-## Frequency Selection
+## Experimental Dataset: L-FAME
 
-Initially, this project aimed to use real electroencephalography (EEG) data. However, the limited availability of open-access datasets and the lack of suitable recordings for the scenarios of interest made this approach difficult to implement.
+The experimental analysis uses the **L-FAME (Longitudinal Focused Attention Meditation)** dataset, which provides EEG recordings collected during meditation.
 
-Therefore, general brainwave frequency ranges associated with different mental and cognitive states were selected to simulate and analyze synchronization using the Kuramoto model.
+Dataset: https://huggingface.co/datasets/L-FAME-Dataset-Benchmark/L-FAME
 
-| Scenario | Frequency Band | Proposed Range |
-|---|---|---|
-| Transcendental Meditation | Alpha | 8–12 Hz |
-| Stress | High Beta | 23–30 Hz |
-| Anxiety | Beta | 13–30 Hz |
-| Cognitive Effort | Frontal Theta | 4–7 Hz |
+The selected recording corresponds to participant `sub-005`, during a silent meditation session.
 
-The objective is to analyze how natural frequencies and coupling strength affect synchronization between oscillators.
+| Property | Value |
+|---|---|
+| EEG channels | 64 |
+| Sampling frequency | 250 Hz |
+| Recording duration | 480 seconds |
+| Total samples per channel | 120,000 |
+| Analyzed frequency band | Alpha (8–13 Hz) |
 
-It is important to emphasize that these frequency ranges represent a simplified approximation of brain activity. Therefore, the results are theoretical and exploratory rather than a direct representation of actual brain dynamics.
+### Methodology
 
+The EEG analysis follows these steps:
 
+1. Load the preprocessed EEG recording.
+2. Apply a band-pass filter to isolate Alpha activity.
+3. Extract the instantaneous phase of each channel using the Hilbert transform.
+4. Calculate the Kuramoto order parameter at each time point.
+5. Analyze the temporal evolution of collective phase alignment.
+6. Calculate mean synchronization in 10-second windows.
+
+For this analysis, each EEG channel is treated as a phase signal.
+
+The Kuramoto order parameter is calculated as:
+
+$$
+r(t)=\left|\frac{1}{64}\sum_{j=1}^{64}e^{i\theta_j(t)}\right|
+$$
+
+Here, $\theta_j(t)$ represents the instantaneous Alpha-band phase of EEG channel $j$.
+
+This procedure uses phases derived from real EEG recordings rather than simulated oscillator frequencies.
+
+## EEG Synchronization Results
+
+The following values were obtained from the selected meditation recording:
+
+| Measurement | Result |
+|---|---:|
+| Mean synchronization | 0.6204 |
+| Minimum synchronization | 0.0010 |
+| Maximum synchronization | 0.9935 |
+
+The mean Kuramoto order parameter was **0.6204**, indicating appreciable collective phase alignment among the EEG channels during the meditation recording.
+
+The instantaneous synchronization varied throughout the session, reaching values close to both 0 and 1.
+
+These results indicate that Alpha-band phase alignment is not constant during the recording.
+
+However, the minimum and maximum are instantaneous measurements and should not be interpreted as sustained states of complete synchronization or desynchronization.
+
+### Temporal Window Analysis
+
+To examine synchronization over longer intervals, the order parameter was averaged using **10-second windows**.
+
+For a window containing $M$ samples, mean synchronization is calculated as:
+
+$$
+\overline r_w=\frac{1}{M}\sum_{k=1}^{M}r(t_k)
+$$
+
+This approach reduces the influence of rapid instantaneous fluctuations and makes it easier to identify periods of relatively higher or lower phase alignment.
+
+The resulting graph shows the temporal evolution of mean synchronization throughout the meditation session.
+
+![Alpha-band synchronization using 10-second windows](resultados_eeg/sincronizacion_alfa_ventanas_10s.png)
+
+The corresponding numerical results are saved in:
+
+`resultados_eeg/sincronizacion_alfa_ventanas_10s.csv`
+
+### Synchronization Visualization
+
+The EEG phases are also represented as points moving around a unit circle.
+
+Each point corresponds to the instantaneous Alpha-band phase of one EEG channel.
+
+The animation shows the phase distribution alongside the evolution of the Kuramoto order parameter.
+
+![EEG synchronization animation](resultados_eeg/animacion_eeg_alfa.gif)
+
+When the phases become more aligned, the order parameter increases. When the phases become more dispersed, it decreases.
+
+## Interpretation and Limitations
+
+The experimental results show time-varying collective Alpha-band phase alignment during the selected meditation session.
+
+However, several limitations must be considered:
+
+- The analysis uses one participant and one meditation recording.
+- Without a comparison condition, the results cannot establish that meditation increases synchronization.
+- Synchronization between scalp EEG channels does not necessarily imply direct connectivity between specific brain regions.
+- Volume conduction, common references, filtering, and other signal-processing effects can influence phase synchronization measurements.
+- The experimental analysis applies the **Kuramoto order parameter**, but does not estimate the coupling strength $K$ or solve the Kuramoto differential equations from EEG data.
+
+Therefore, this project describes the synchronization patterns observed in a real EEG recording without claiming a causal effect of meditation on brain synchronization.
+
+## Conclusion
+
+The Kuramoto model provides a mathematical framework for understanding collective phase synchronization.
+
+The initial RK4 simulation illustrates how interacting oscillators can develop coordinated behavior.
+
+The experimental analysis extends this framework by applying the Kuramoto order parameter to real EEG recordings from the L-FAME dataset.
+
+The selected meditation recording exhibited a mean Alpha-band order parameter of **0.6204**, with substantial temporal variation.
+
+Together, the simulation and experimental analysis illustrate the distinction between mathematically generated synchronization and phase alignment measured from real brain signals.
+
+---
 
 ## References
 
 ### Kuramoto Model
 
-- Acebrón, J. A., Bonilla, L. L., Pérez Vicente, C. J.,
-  Ritort, F., & Spigler, R. (2005).
-  The Kuramoto model: A simple paradigm for synchronization
-  phenomena. Reviews of Modern Physics, 77, 137–185.
-  https://doi.org/10.1103/RevModPhys.77.137
+Acebrón, J. A., Bonilla, L. L., Pérez Vicente, C. J., Ritort, F., & Spigler, R. (2005). The Kuramoto model: A simple paradigm for synchronization phenomena. *Reviews of Modern Physics, 77*, 137–185.
 
-### EEG and Brain Waves
+https://doi.org/10.1103/RevModPhys.77.137
 
-- Newson, J. J., & Thiagarajan, T. C. (2019).
-  EEG Frequency Bands in Psychiatric Disorders:
-  A Review of Resting State Studies.
-  Frontiers in Human Neuroscience, 12, 521.
-  https://doi.org/10.3389/fnhum.2018.00521
+### EEG and Phase Synchronization
 
-- Lachaux, J. P., Rodriguez, E., Martinerie, J.,
-  & Varela, F. J. (1999).
-  Measuring phase synchrony in brain signals.
-  Human Brain Mapping, 8(4), 194–208.
-  https://pubmed.ncbi.nlm.nih.gov/10619414/
+Newson, J. J., & Thiagarajan, T. C. (2019). EEG Frequency Bands in Psychiatric Disorders: A Review of Resting State Studies. *Frontiers in Human Neuroscience, 12*, 521.
 
-### Mental and Cognitive States
+https://doi.org/10.3389/fnhum.2018.00521
 
-- Travis, F., & Shear, J. (2010).
-  Focused attention, open monitoring and automatic
-  self-transcending: Categories to organize meditations
-  from Vedic, Buddhist and Chinese traditions.
-  Consciousness and Cognition, 19(4), 1110–1118.
-  https://doi.org/10.1016/j.concog.2010.01.007
+Lachaux, J. P., Rodriguez, E., Martinerie, J., & Varela, F. J. (1999). Measuring phase synchrony in brain signals. *Human Brain Mapping, 8*(4), 194–208.
 
-- Vanhollebeke, G., et al. (2022).
-  The neural correlates of psychosocial stress:
-  A systematic review and meta-analysis of spectral
-  analysis EEG studies.
-  https://pubmed.ncbi.nlm.nih.gov/35573807/
+https://pubmed.ncbi.nlm.nih.gov/10619414/
 
-- Cavanagh, J. F., & Frank, M. J. (2014).
-  Frontal theta as a mechanism for cognitive control.
-  Trends in Cognitive Sciences, 18(8), 414–421.
-  https://doi.org/10.1016/j.tics.2014.04.012
+### Experimental Dataset
 
+L-FAME: Longitudinal Focused Attention Meditation Dataset and Benchmark.
 
-  https://huggingface.co/datasets/L-FAME-Dataset-Benchmark/L-FAME/tree/main/derivatives/ml_preproc_data/sub-005?utm_source=chatgpt.com
+https://huggingface.co/datasets/L-FAME-Dataset-Benchmark/L-FAME
 
 ### Numerical Methods
 
-- Hairer, E., Nørsett, S. P., & Wanner, G. (1993).
-  Solving Ordinary Differential Equations I:
-  Nonstiff Problems. Springer.
+Hairer, E., Nørsett, S. P., & Wanner, G. (1993). *Solving Ordinary Differential Equations I: Nonstiff Problems*. Springer.
   https://doi.org/10.1007/978-3-540-78862-1
