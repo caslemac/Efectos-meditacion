@@ -147,7 +147,7 @@ The animation shows the phase distribution alongside the evolution of the Kuramo
 When the phases become more aligned, the order parameter increases. When the phases become more dispersed, it decreases.
 
 
-## EEG Synchronization Results
+### EEG Synchronization Results
 
 The following values were obtained from the selected meditation recording:
 
@@ -164,6 +164,8 @@ The instantaneous synchronization varied throughout the session, reaching values
 These results indicate that Alpha-band phase alignment is not constant during the recording.
 
 However, the minimum and maximum are instantaneous measurements and should not be interpreted as sustained states of complete synchronization or desynchronization.
+
+---
 
 ### Temporal Window Analysis
 
