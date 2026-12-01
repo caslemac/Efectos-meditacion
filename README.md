@@ -72,7 +72,6 @@ The simulation shows how interactions between oscillators can produce collective
 
 The order parameter increased from 0.560 to 0.954, approaching complete phase alignment.
 
-This simulation provides a mathematical introduction to synchronization. Its parameters and results are independent of the experimental EEG analysis.
 
 ---
 
