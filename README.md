@@ -132,6 +132,18 @@ $$
 
 Here, $\theta_j(t)$ represents the instantaneous Alpha-band phase of EEG channel  $j$.
 
+### Synchronization Visualization
+
+The EEG phases are also represented as points moving around a unit circle.
+
+Each point corresponds to the instantaneous Alpha-band phase of one EEG channel.
+
+The animation shows the phase distribution alongside the evolution of the Kuramoto order parameter.
+
+![EEG synchronization animation](resultados_eeg/animacion_eeg_alfa.gif)
+
+When the phases become more aligned, the order parameter increases. When the phases become more dispersed, it decreases.
+
 
 ## EEG Synchronization Results
 
@@ -171,17 +183,6 @@ The corresponding numerical results are saved in:
 
 `resultados_eeg/sincronizacion_alfa_ventanas_10s.csv`
 
-### Synchronization Visualization
-
-The EEG phases are also represented as points moving around a unit circle.
-
-Each point corresponds to the instantaneous Alpha-band phase of one EEG channel.
-
-The animation shows the phase distribution alongside the evolution of the Kuramoto order parameter.
-
-![EEG synchronization animation](resultados_eeg/animacion_eeg_alfa.gif)
-
-When the phases become more aligned, the order parameter increases. When the phases become more dispersed, it decreases.
 
 ## Interpretation and Limitations
 
@@ -212,6 +213,8 @@ Together, the simulation and experimental analysis illustrate the distinction be
 ---
 
 ## References
+
+OpenAI. (2026). ChatGPT (GPT-6.2) [Modelo de lenguaje de gran tamaño]. https://chatgpt.com/
 
 ### Kuramoto Model
 
