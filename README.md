@@ -132,6 +132,8 @@ $$
 
 Here, $\theta_j(t)$ represents the instantaneous Alpha-band phase of EEG channel  $j$.
 
+---
+
 ### Synchronization Visualization
 
 The EEG phases are also represented as points moving around a unit circle.
