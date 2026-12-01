@@ -130,9 +130,8 @@ $$
 r(t)=\left|\frac{1}{64}\sum_{j=1}^{64}e^{i\theta_j(t)}\right|
 $$
 
-Here, $\theta_j(t)$ represents the instantaneous Alpha-band phase of EEG channel $j$.
+Here, $\theta_j(t)$ represents the instantaneous Alpha-band phase of EEG channel  $j$.
 
-This procedure uses phases derived from real EEG recordings rather than simulated oscillator frequencies.
 
 ## EEG Synchronization Results
 
