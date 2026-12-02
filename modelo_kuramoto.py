@@ -47,7 +47,6 @@ u = rng.uniform(0, 1, N)
 # ==========================================
 
 # Distribucion generica de frecuencias
-# (no representa un estado cerebral)
 
 frecuencias = 8 + (12 - 8)*u
 omega = 2*np.pi*frecuencias
