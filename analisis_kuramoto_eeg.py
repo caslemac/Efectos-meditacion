@@ -12,8 +12,6 @@ import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation, PillowWriter
 from scipy.signal import butter, sosfiltfilt, hilbert
 
-# ========== CONFIGURACION ==========
-# Cambia esta ruta por el nombre o la ruta real de TU archivo .npy.
 ARCHIVO_EEG = Path('sub-005_ses-posmedita_task-Medita_eeg_preproc.npy')
 FS = 250.0                   # Hz: frecuencia de muestreo documentada en L-FAME
 BANDA_ALFA = (8.0, 13.0)     # Hz: eleccion de banda para el analisis
