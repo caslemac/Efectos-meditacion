@@ -1,13 +1,10 @@
-
 import numpy as np
-import matplotlib.pyplot as plt
 
 # ==========================================
 # 1. MODELO DE KURAMOTO
 # ==========================================
 
 def kuramoto(theta, omega, K):
-    # Forma equivalente del acoplamiento global
     z = np.mean(np.exp(1j * theta))
 
     return omega + K * np.imag(z * np.exp(-1j * theta))
@@ -46,8 +43,6 @@ u = rng.uniform(0, 1, N)
 # 4. FRECUENCIAS NATURALES
 # ==========================================
 
-# Distribucion generica de frecuencias
-
 frecuencias = 8 + (12 - 8)*u
 omega = 2*np.pi*frecuencias
 
@@ -72,74 +67,3 @@ def simular(omega, K):
 
 def sincronizacion(fases):
     return np.abs(np.mean(np.exp(1j*fases), axis=1))
-
-
-# ==========================================
-# 7. SINCRONIZACION CON K FIJO
-# ==========================================
-
-K = 10
-
-plt.figure(figsize=(10, 6))
-
-fases = simular(omega, K)
-r = sincronizacion(fases)
-
-promedio = np.mean(r)
-
-print(f"Sincronizacion promedio = {promedio:.4f}")
-
-plt.plot(tiempos, r, label=f"K = {K}")
-
-plt.xlabel("Tiempo (s)")
-plt.ylabel("Parametro de orden r(t)")
-plt.title("Sincronizacion de los osciladores")
-plt.ylim(0, 1.05)
-plt.legend()
-plt.grid(True)
-plt.tight_layout()
-
-plt.savefig("grafica_1_tiempo.png", dpi=300)
-plt.close()
-
-
-# ==========================================
-# 8. COMPARACION VARIANDO K
-# ==========================================
-
-valores_K = np.linspace(0, 120, 25)
-
-promedios = []
-
-plt.figure(figsize=(10, 6))
-
-for Ktemp in valores_K:
-
-    fases = simular(omega, Ktemp)
-    r = sincronizacion(fases)
-
-    # Promedio durante el ultimo segundo
-    promedio = np.mean(r[tiempos >= T - 1])
-
-    promedios.append(promedio)
-
-plt.plot(
-    valores_K,
-    promedios,
-    marker="o",
-    label="Osciladores"
-)
-
-plt.xlabel("Acoplamiento K (rad/s)")
-plt.ylabel("Sincronizacion promedio final")
-plt.title("Sincronizacion en funcion de K")
-plt.ylim(0, 1.05)
-plt.legend()
-plt.grid(True)
-plt.tight_layout()
-
-plt.savefig("grafica_2_acoplamiento.png", dpi=300)
-plt.close()
-
-print("Segunda gráfica guardada correctamente")
-
