@@ -130,11 +130,24 @@ $$
 r(t)=\left|\frac{1}{64}\sum_{j=1}^{64}e^{i\theta_j(t)}\right|
 $$
 
-Here, $\theta_j(t)$ represents the instantaneous Alpha-band phase of EEG channel $j$.
+Here, $\theta_j(t)$ represents the instantaneous Alpha-band phase of EEG channel  $j$.
 
-This procedure uses phases derived from real EEG recordings rather than simulated oscillator frequencies.
+---
 
-## EEG Synchronization Results
+### Synchronization Visualization
+
+The EEG phases are also represented as points moving around a unit circle.
+
+Each point corresponds to the instantaneous Alpha-band phase of one EEG channel.
+
+The animation shows the phase distribution alongside the evolution of the Kuramoto order parameter.
+
+![EEG synchronization animation](resultados_eeg/animacion_eeg_alfa.gif)
+
+When the phases become more aligned, the order parameter increases. When the phases become more dispersed, it decreases.
+
+
+### EEG Synchronization Results
 
 The following values were obtained from the selected meditation recording:
 
@@ -151,6 +164,8 @@ The instantaneous synchronization varied throughout the session, reaching values
 These results indicate that Alpha-band phase alignment is not constant during the recording.
 
 However, the minimum and maximum are instantaneous measurements and should not be interpreted as sustained states of complete synchronization or desynchronization.
+
+---
 
 ### Temporal Window Analysis
 
@@ -172,31 +187,7 @@ The corresponding numerical results are saved in:
 
 `resultados_eeg/sincronizacion_alfa_ventanas_10s.csv`
 
-### Synchronization Visualization
-
-The EEG phases are also represented as points moving around a unit circle.
-
-Each point corresponds to the instantaneous Alpha-band phase of one EEG channel.
-
-The animation shows the phase distribution alongside the evolution of the Kuramoto order parameter.
-
-![EEG synchronization animation](resultados_eeg/animacion_eeg_alfa.gif)
-
-When the phases become more aligned, the order parameter increases. When the phases become more dispersed, it decreases.
-
-## Interpretation and Limitations
-
-The experimental results show time-varying collective Alpha-band phase alignment during the selected meditation session.
-
-However, several limitations must be considered:
-
-- The analysis uses one participant and one meditation recording.
-- Without a comparison condition, the results cannot establish that meditation increases synchronization.
-- Synchronization between scalp EEG channels does not necessarily imply direct connectivity between specific brain regions.
-- Volume conduction, common references, filtering, and other signal-processing effects can influence phase synchronization measurements.
-- The experimental analysis applies the **Kuramoto order parameter**, but does not estimate the coupling strength $K$ or solve the Kuramoto differential equations from EEG data.
-
-Therefore, this project describes the synchronization patterns observed in a real EEG recording without claiming a causal effect of meditation on brain synchronization.
+---
 
 ## Conclusion
 
@@ -213,6 +204,8 @@ Together, the simulation and experimental analysis illustrate the distinction be
 ---
 
 ## References
+
+OpenAI. (2026). ChatGPT (GPT-6.2) [Modelo de lenguaje de gran tamaño]. https://chatgpt.com/
 
 ### Kuramoto Model
 
