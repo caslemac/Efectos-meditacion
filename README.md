@@ -69,7 +69,7 @@ Initial conditions:
 - Time step (h): 0.01
 - Total time (T): 20 seconds
 
-<img src="resultados/animaciones/kuramoto.gif" alt="Kuramoto simulation" width="600">
+<img src="resultados/animaciones/kuramoto.gif" alt="Kuramoto simulation" width="800">
 
 | Measurement | Order Parameter |
 |---|---:|
