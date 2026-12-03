@@ -61,6 +61,14 @@ Unlike the differential equations, the order parameter can also be calculated di
 
 An initial simulation was implemented using RK4 to illustrate the synchronization mechanism of the Kuramoto model.
 
+Initial conditions:
+
+- N: 5
+- K: 0.5
+- Natural frequencies: [0.8, 0.9, 1, 1.1, 1.2]
+- Time step (h): 0.01
+- Total time (T): 20 seconds
+
 <img src="resultados/animaciones/kuramoto.gif" alt="Kuramoto simulation" width="600">
 
 | Measurement | Order Parameter |
